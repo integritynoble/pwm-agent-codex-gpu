@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pwm-agent-codex-gpu"
+version = "0.1.0"
+description = "The official OpenAI Codex agent — same as OpenAI's, full coding toolset. GPU via providers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pwm-agent-core>=1,<2"]
+
+[project.scripts]
+pwm-codex-gpu = "pwm_agent_codex_gpu.cli:main"
+
+[project.entry-points."pwm_agent.specs"]
+codex = "pwm_agent_codex_gpu:AGENT"
+
+[tool.setuptools.packages.find]
+where = ["src"]
